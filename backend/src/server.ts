@@ -387,7 +387,7 @@ fastify.get('/api/update/download', async (req, reply) => {
   const filePath = updateController.getApkFilePath();
   if (!filePath) {
     const meta = updateController.getLatestMetadata();
-    const fallbackUrl = (meta as any)?.downloadUrl || `https://github.com/charantek1styearbtech/andriod-mcp/releases/download/v${meta?.versionName || '1.1.0'}/app-debug.apk`;
+    const fallbackUrl = meta?.downloadUrl || `https://github.com/charantek1styearbtech/andriod-mcp/releases/download/v${meta?.versionName || '1.2.0'}/andriod-agent.apk`;
     return reply.redirect(fallbackUrl);
   }
 

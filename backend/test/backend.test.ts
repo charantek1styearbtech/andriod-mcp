@@ -6,6 +6,7 @@ import { deviceRegistry } from '../src/devices/DeviceRegistry.js';
 import { deviceCommandQueue } from '../src/queue/DeviceCommandQueue.js';
 import { jobManager } from '../src/jobs/JobManager.js';
 import { mcpServer } from '../src/mcp/McpServer.js';
+import { sessionManager } from '../src/mcp/SessionManager.js';
 
 describe('Multi-Tenant Android MCP Backend Core Tests', () => {
   const testUserId = 'user_test_101';
@@ -13,6 +14,7 @@ describe('Multi-Tenant Android MCP Backend Core Tests', () => {
   const testDeviceId = 'phone_alpha';
   const otherDeviceId = 'phone_beta';
   const testToken = 'token_alpha_secret';
+  const isolationSessionId = 'test_session_isolation_01';
 
   before(() => {
     // Setup users & devices
@@ -29,6 +31,9 @@ describe('Multi-Tenant Android MCP Backend Core Tests', () => {
 
     authManager.registerDevice(testDeviceId, testToken, testUserId);
     authManager.registerDevice(otherDeviceId, 'token_beta_secret', otherUserId);
+
+    // Device tools require a browser-verified (OAuth) session.
+    sessionManager.setAuthenticatedUser(isolationSessionId, otherUserId, undefined, true);
   });
 
   it('enforces multi-tenant device ownership validation', () => {
@@ -48,7 +53,7 @@ describe('Multi-Tenant Android MCP Backend Core Tests', () => {
           device_id: testDeviceId, // user_202 tries to access user_101's device!
         },
       },
-    });
+    }, undefined, isolationSessionId);
 
     assert.ok(response.error);
     assert.match(response.error.message, /Access denied/);

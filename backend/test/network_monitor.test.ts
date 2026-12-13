@@ -101,7 +101,7 @@ describe('Network Monitoring & QA Test Correlation Tool Tests', () => {
       { model: 'Pixel 8', manufacturer: 'Google' },
       testUserEmail
     );
-    sessionManager.setAuthenticatedUser(testSessionId, 'user_qa_engineer_company_com', testUserEmail);
+    sessionManager.setAuthenticatedUser(testSessionId, 'user_qa_engineer_company_com', testUserEmail, true);
     sessionManager.setActiveDevice(testSessionId, testDeviceId);
 
     // 1. Start Network Monitor

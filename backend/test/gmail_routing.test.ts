@@ -5,12 +5,14 @@ import { authManager } from '../src/auth/AuthManager.js';
 import { deviceRegistry } from '../src/devices/DeviceRegistry.js';
 import { jobManager } from '../src/jobs/JobManager.js';
 import { mcpServer } from '../src/mcp/McpServer.js';
+import { sessionManager } from '../src/mcp/SessionManager.js';
 
 describe('Gmail-Scoped WebSocket Instruction Routing Tests', () => {
   const userEmail = 'alice.smith@gmail.com';
   const otherEmail = 'bob.jones@gmail.com';
   const aliceDeviceId = 'phone_alice_pixel';
   const bobDeviceId = 'phone_bob_samsung';
+  const aliceSessionId = 'test_session_gmail_alice_01';
 
   before(() => {
     // 1. Simulate Alice's device connecting over WebSocket with Alice's Gmail
@@ -58,6 +60,9 @@ describe('Gmail-Scoped WebSocket Instruction Routing Tests', () => {
 
     const authBob = authManager.authenticateDevice(bobDeviceId, 'token_bob_123', otherEmail);
     deviceRegistry.register(bobDeviceId, authBob!.userId, bobSocket, { model: 'Galaxy S24' }, otherEmail);
+
+    // Device tools require a browser-verified (OAuth) session.
+    sessionManager.setAuthenticatedUser(aliceSessionId, authAlice!.userId, userEmail, true);
   });
 
   it('correctly maps devices to Gmail in registry', () => {
@@ -89,7 +94,8 @@ describe('Gmail-Scoped WebSocket Instruction Routing Tests', () => {
           },
         },
       },
-      userEmail
+      userEmail,
+      aliceSessionId
     );
 
     assert.strictEqual(response.error, undefined);
@@ -113,7 +119,8 @@ describe('Gmail-Scoped WebSocket Instruction Routing Tests', () => {
           },
         },
       },
-      userEmail
+      userEmail,
+      aliceSessionId
     );
 
     assert.ok(response.error);

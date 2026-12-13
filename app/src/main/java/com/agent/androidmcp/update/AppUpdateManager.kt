@@ -234,7 +234,7 @@ object AppUpdateManager {
 
                 // If primary download URL fails or returns 404, fallback to GitHub Release CDN
                 if (!response.isSuccessful && !effectiveUrl.contains("github.com")) {
-                    val ghDownloadUrl = "https://github.com/charantek1styearbtech/andriod-mcp/releases/download/v${updateInfo.latestVersionName}/app-debug.apk"
+                    val ghDownloadUrl = "https://github.com/charantek1styearbtech/andriod-mcp/releases/download/v${updateInfo.latestVersionName}/andriod-agent.apk"
                     Log.i(TAG, "Primary download returned HTTP ${response.code}. Falling back to GitHub release: $ghDownloadUrl")
                     request = Request.Builder().url(ghDownloadUrl).build()
                     response = httpClient.newCall(request).execute()

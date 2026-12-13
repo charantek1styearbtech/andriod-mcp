@@ -8,7 +8,7 @@
     "build": "tsc",
     "start": "node dist/server.js",
     "dev": "tsx watch src/server.ts",
-    "test": "node --test",
+    "test": "tsx --test test/*.test.ts",
     "publish:apk": "node scripts/publish_apk.js"
   },
   "keywords": [

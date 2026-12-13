@@ -17,13 +17,16 @@ async function main() {
 
   // 1. Locate APK file
   const rootDir = path.resolve(__dirname, '../../');
-  const debugApkPath = path.join(rootDir, 'app/build/outputs/apk/debug/app-debug.apk');
+  const debugApkPath = path.join(rootDir, 'app/build/outputs/apk/debug/andriod-agent.apk');
+  const legacyDebugApkPath = path.join(rootDir, 'app/build/outputs/apk/debug/app-debug.apk');
   const releaseApkPath = path.join(rootDir, 'app/build/outputs/apk/release/app-release.apk');
 
-  let apkPath = fs.existsSync(debugApkPath) ? debugApkPath : (fs.existsSync(releaseApkPath) ? releaseApkPath : null);
+  let apkPath = fs.existsSync(debugApkPath)
+    ? debugApkPath
+    : (fs.existsSync(legacyDebugApkPath) ? legacyDebugApkPath : (fs.existsSync(releaseApkPath) ? releaseApkPath : null));
 
   if (!apkPath) {
-    console.error('❌ Error: Could not find built APK at app/build/outputs/apk/debug/app-debug.apk');
+    console.error('Error: Could not find built APK at app/build/outputs/apk/debug/andriod-agent.apk');
     console.log('Run `./gradlew assembleDebug` first to build the APK.');
     process.exit(1);
   }
@@ -80,7 +83,7 @@ async function main() {
     `--${boundary}\r\n` +
     `Content-Disposition: form-data; name="apiKey"\r\n\r\n${API_KEY}\r\n` +
     `--${boundary}\r\n` +
-    `Content-Disposition: form-data; name="apk"; filename="app-debug.apk"\r\n` +
+    `Content-Disposition: form-data; name="apk"; filename="${path.basename(apkPath)}"\r\n` +
     `Content-Type: application/vnd.android.package-archive\r\n\r\n`
   );
   const suffix = Buffer.from(`\r\n--${boundary}--\r\n`);

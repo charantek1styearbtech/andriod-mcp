@@ -1,9 +1,9 @@
 {
-  "versionCode": 2,
-  "versionName": "1.1.0",
-  "changelog": "OTA Update: Renamed app to andriod agent, added robust gateway URL resolution, fallback update check, and strict Google OAuth.",
+  "versionCode": 3,
+  "versionName": "1.2.0",
+  "changelog": "Fixed CI APK artifact paths, OTA fallback download asset name, backend test runner, and aligned app version to v1.2.0 (Build 3).",
   "apkSize": 19299640,
-  "apkSha256": "33cb6d0ee07ea817e17b0032b6150f006de57c2dad23c4ef4633a62c5be93296",
-  "downloadUrl": "https://github.com/charantek1styearbtech/andriod-mcp/releases/download/v1.1.0/andriod-agent.apk",
-  "publishedAt": "2026-09-23T17:04:00.000Z"
+  "apkSha256": "424dc6c02ffe446b9848cba4d6d9144b7e4583b9a0e47889e692c1dbf0257e56",
+  "downloadUrl": "https://github.com/charantek1styearbtech/andriod-mcp/releases/download/v1.2.0/andriod-agent.apk",
+  "publishedAt": "2026-12-13T15:17:54.882Z"
 }

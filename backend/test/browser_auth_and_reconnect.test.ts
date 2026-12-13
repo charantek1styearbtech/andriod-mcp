@@ -32,13 +32,14 @@ describe('Browser Google OAuth & Reconnect Device Tests', () => {
     assert.strictEqual(res.error, undefined);
     const content = (res.result as any).content[0].text;
     const parsed = JSON.parse(content);
-    assert.strictEqual(parsed.actionRequired, 'BROWSER_LOGIN');
+    assert.strictEqual(parsed.actionRequired, 'GOOGLE_OAUTH_REQUIRED');
+    assert.strictEqual(parsed.status, 'AWAITING_BROWSER_LOGIN');
     assert.ok(parsed.loginUrl.includes('/auth/google/login'));
     assert.ok(parsed.loginUrl.includes(`sessionId=${encodeURIComponent(testSessionId)}`));
     assert.ok(parsed.instructions.length > 0);
   });
 
-  test('android_authenticate with direct email binds session immediately', async () => {
+  test('android_authenticate with direct email still requires browser OAuth, then binds session', async () => {
     const res = await mcpServer.handleJsonRpc(
       'user_anonymous',
       {
@@ -60,9 +61,15 @@ describe('Browser Google OAuth & Reconnect Device Tests', () => {
     assert.strictEqual(res.error, undefined);
     const content = (res.result as any).content[0].text;
     const parsed = JSON.parse(content);
-    assert.strictEqual(parsed.success, true);
-    assert.strictEqual(parsed.email, testUserEmail);
+    // Strict OAuth: mentioning an email alone must not grant access.
+    assert.strictEqual(parsed.actionRequired, 'GOOGLE_OAUTH_REQUIRED');
+    assert.ok(parsed.loginUrl.includes(`email=${encodeURIComponent(testUserEmail)}`));
+    assert.strictEqual(sessionManager.getSession(testSessionId)?.email, undefined);
+
+    // Simulate the OAuth callback binding the verified Gmail to the session.
+    await sessionManager.setVerifiedSessionAsync(testSessionId, testUserEmail);
     assert.strictEqual(sessionManager.getSession(testSessionId)?.email, testUserEmail);
+    assert.strictEqual(sessionManager.getSession(testSessionId)?.isOAuthVerified, true);
   });
 
   test('android_reconnect_device reports diagnostics and recovery when device is offline', async () => {

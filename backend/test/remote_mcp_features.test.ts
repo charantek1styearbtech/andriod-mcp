@@ -68,6 +68,9 @@ describe('Remote MCP Features & LLM Tool Suite Tests', () => {
 
     const authDev2 = authManager.authenticateDevice(device2, 'token_dev2_456', userEmail);
     deviceRegistry.register(device2, authDev2!.userId, socket2, { model: 'OnePlus 12', manufacturer: 'OnePlus' }, userEmail);
+
+    // Device tools require a browser-verified (OAuth) session.
+    sessionManager.setAuthenticatedUser(sessionId, authDev1!.userId, userEmail, true);
   });
 
   it('exposes all tools in tools/list', async () => {
@@ -87,6 +90,7 @@ describe('Remote MCP Features & LLM Tool Suite Tests', () => {
   });
 
   it('authenticates session via android_authenticate tool', async () => {
+    const apiKey = authManager.getOrCreateUserForEmail(userEmail).apiKey;
     const res = await mcpServer.handleJsonRpc('user_anonymous', {
       jsonrpc: '2.0',
       id: 'auth-1',
@@ -95,6 +99,7 @@ describe('Remote MCP Features & LLM Tool Suite Tests', () => {
         name: 'android_authenticate',
         arguments: {
           email: userEmail,
+          api_key: apiKey,
         },
       },
     }, undefined, sessionId);

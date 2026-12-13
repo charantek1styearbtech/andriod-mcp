@@ -13,6 +13,7 @@ export interface UpdateMetadata {
   minRequiredVersion?: number;
   apkSize: number;
   apkSha256: string;
+  downloadUrl?: string;
   publishedAt: string;
 }
 
@@ -85,7 +86,7 @@ export class UpdateController {
       currentVersionCode,
       latestVersionCode: latestCode,
       latestVersionName: latestName,
-      downloadUrl: (meta as any)?.downloadUrl || `${baseUrl}/api/update/download`,
+      downloadUrl: meta?.downloadUrl || `${baseUrl}/api/update/download`,
       apkSize: meta?.apkSize || 0,
       apkSha256: meta?.apkSha256 || '',
       changelog: meta?.changelog || 'Performance improvements and bug fixes.',
@@ -182,7 +183,7 @@ export class UpdateController {
             <polyline points="17 8 12 3 7 8"></polyline>
             <line x1="12" y1="3" x2="12" y2="15"></line>
           </svg>
-          <div style="font-size: 13px; color: #94a3b8;" id="fileLabel">Click to browse or drop app-debug.apk here</div>
+          <div style="font-size: 13px; color: #94a3b8;" id="fileLabel">Click to browse or drop andriod-agent.apk here</div>
           <input type="file" id="apkFile" name="apk" accept=".apk" required style="display:none;" onchange="document.getElementById('fileLabel').innerText = this.files[0].name">
         </div>
       </div>
